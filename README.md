@@ -3,13 +3,15 @@ skrypty do pobrania
 # LINUX
 Clin_var_normalization.sh
 Download_Ref_Genome.sh
-#Sposób uruchomienia: 
+
+# Sposób uruchomienia: 
 ./Download_Ref_Genome.sh
 ./Clin_var_normalization.sh
 
-#WINDOWS
+# WINDOWS
 download_clinvar.ps1
 download_ref_genome.ps1
-#Sposób uruchomienia:
+
+# Sposób uruchomienia:
 .\download_clinvar.ps1
 .\download_ref_genome.ps1
