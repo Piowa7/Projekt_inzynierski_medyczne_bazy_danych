@@ -1,0 +1,46 @@
+**Tytuł Projektu:** Zaprojektowanie Bazy danych  do identyfikacji wariantów patogennych w diagnostyce
+
+**Charakter i cel.** Projekt programistyczny z elementami aplikacyjnymi, realizowany w zespole dwuosobowym. Celem jest stworzenie od podstaw relacyjnej bazy danych patogennych wariantów genomowych (typy mutacji, geny, znaczenie kliniczne, choroby) oraz narzędzia w Pythonie, które konwertuje wyniki sekwencjonowania (VCF, GRCh38) do postaci umożliwiającej porównanie wariantów z bazą SQL, wraz z interaktywnym interfejsem webowym do wyszukiwania w bazie i wykrywania mutacji we wgranym pliku.
+
+**Cele i hipotezy.**
+
+**C1.**     Baza MySQL z wariantami patogennymi i prawdopodobnie patogennymi z ClinVar, odtwarzana od zera jednym skryptem.
+
+**C2.**     Narzędzie dopasowujące warianty z VCF do bazy; poprawność potwierdzona względem niezależnej adnotacji (bcftools annotate), czas przetwarzania poniżej 1 min dla pliku z ok. 100 tys. wariantów.
+
+**C3.**     Interfejs webowy z wyszukiwarką bazy i modułem wykrywania mutacji.
+
+**H1.**    Normalizacja wariantów (left-align, rozbicie wariantów wieloalleliczne) przed dopasowaniem zwiększa liczbę poprawnych trafień w porównaniu z dopasowaniem bez normalizacji.
+
+**H2.**    Indeks złożony (chr, pos, ref, alt) skraca czas dopasowania o rząd wielkości względem zapytań bez indeksu.
+
+
+**Zadania i metody.**
+
+**1.**       Analiza źródeł i standardów (ClinVar, dbSNP, gnomAD, VCF, HGVS, ACMG/AMP); projekt schematu bazy (ERD, 3NF).
+
+**2.**       Baza MySQL i skrypty ETL: pobranie ClinVar, normalizacja (bcftools norm), filtrowanie wariantów patogennych i prawdopodobnie patogennych, mapowanie pól (CLNSIG, CLNDN, GENEINFO, MC) na tabele, załadunek, indeksy.
+
+**3.**       Skrypt konwertujący VCF (Python, cyvcf2): filtry jakości, normalizacja, rozbicie wariantów wieloalleliczne, dopasowanie po (chr, pos, ref, alt), wynik w TSV/JSON, interfejs wiersza poleceń.
+
+**4.**       Aplikacja Django (HTML/CSS/JS): wyszukiwanie (gen, rsID, pozycja, choroba, klasa kliniczna), wgrywanie VCF, tabela wyników z filtrowaniem i eksportem CSV.
+
+**5.**       Walidacja i analiza (R, Python): dane referencyjne GIAB HG002 i 1000 Genomes oraz próbki syntetyczne z dodanymi wariantami ClinVar; precision, recall, F1; testy H1 i H2; statystyki zawartości bazy (ggplot2).
+
+**6.**       Testy (pytest), dokumentacja, raport końcowy i prezentacja.
+
+**Narzędzia.** Python (pandas, cyvcf2, SQLAlchemy, pytest), R (dplyr, ggplot2), MySQL, Django, Bash i wiersz poleceń Ubuntu (wget, bcftools, tabix), Git/GitHub, HTML/CSS/JS.
+
+**Podział prac w zespole.**
+
+**Student 1:**      schemat i budowa bazy, ETL, wyszukiwarka w Django, statystyki bazy i test H2.
+
+**Student 2:**      moduł przetwarzania VCF i dopasowania (CLI), moduł wykrywania mutacji w Django, walidacja i test H1.
+
+**Wspólnie:**       założenia i cele, uzgodnienie interfejsu między modułami, wzajemny przegląd kodu (pull requesty), testy integracyjne, raport końcowy, prezentacja. Wkład każdej osoby będzie widoczny w historii repozytorium i w arkuszu rozliczenia czasu.
+
+**Dane i etyka.** Wyłącznie dane publiczne (ClinVar, GIAB, 1000 Genomes), bez danych pacjentów; źródła i licencje zostaną zacytowane, kod zostanie opublikowany na otwartej licencji. Narzędzie ma charakter badawczo-edukacyjny, nie diagnostyczny.
+
+**Przewidywane rezultaty.** Baza MySQL wraz ze skryptem ją tworzącym; narzędzie CLI do konwersji i adnotacji VCF; aplikacja webowa; raport walidacji z wykresami; repozytorium GitHub (kod, testy, dokumentacja); raport końcowy i prezentacja.
+
+ Etap przygotowawczy: 9–29.11.2026; realizacyjny: 30.11.2026–14.02.2027; końcowy: 15–28.02.2027. 
