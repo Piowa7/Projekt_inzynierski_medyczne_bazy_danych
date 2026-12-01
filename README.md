@@ -15,3 +15,5 @@ download_ref_genome.ps1
 # Sposób uruchomienia:
 .\download_clinvar.ps1
 .\download_ref_genome.ps1
+
+# próba
