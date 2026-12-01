@@ -1,6 +1,6 @@
 Projekt_inzynierski_medyczne_bazy_danych
 skrypty do pobrania 
-# LINUX
+# Skrypty Linux
 Clin_var_normalization.sh
 Download_Ref_Genome.sh
 
